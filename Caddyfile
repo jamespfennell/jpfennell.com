@@ -1,0 +1,16 @@
+# TLS is terminated elsewhere; this only serves plain HTTP.
+:80 {
+	root * /usr/share/caddy
+	encode gzip
+
+	# The blog used to live at /posts/; keep old links (and RSS subscriptions) working.
+	@posts path_regexp posts ^/posts(/.*)?$
+	redir @posts /journal{re.posts.1} permanent
+
+	file_server
+
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
+}

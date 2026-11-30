@@ -28,7 +28,7 @@ WORKDIR /node
 ENTRYPOINT ["/node/node"]
 
 # The website. This is the last stage so that it's the default target.
-FROM nginx AS website
-COPY --from=builder /website/public /usr/share/nginx/html
+FROM caddy:2 AS website
+COPY Caddyfile /etc/caddy/Caddyfile
+COPY --from=builder /website/public /usr/share/caddy
 EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]

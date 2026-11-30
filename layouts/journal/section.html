@@ -1,0 +1,20 @@
+{{ define "title" -}}Journal &middot; James Fennell{{ end }}
+
+{{ define "main" }}
+
+<div id="journal-heading">
+    <h1>Journal</h1>
+    <span>(<a href="/journal/index.xml">RSS feed</a>)</span>
+</div>
+
+<ul id="entry-list">
+{{ range .Pages }}
+    <li>
+        <span class="entry-date">{{.Date.Format "2006-01-02"}}</span>
+        <a href="{{.Permalink}}">{{.Title}}</a>
+    </li>
+{{ end }}
+</ul>
+
+{{ .Content }}
+{{ end }}

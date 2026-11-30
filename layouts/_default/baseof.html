@@ -5,7 +5,7 @@
     {{- block "meta" . }}
     {{- $description := "Personal website of James Fennell" }}
     {{- if .IsPage }}
-    {{- /* Use the post's first paragraph as its description. */}}
+    {{- /* Use the entry's first paragraph as its description. */}}
     {{- $first := index (findRE `(?s)<p>.*?</p>` .Content 1) 0 | default .Summary }}
     {{- $description = .Description | default ($first | plainify | htmlUnescape | replaceRE `\s+` " " | replaceRE `^ | $` "" | truncate 200) }}
     {{- end }}
@@ -17,7 +17,7 @@
     <meta property="og:description" content="{{ $description }}">
     <meta property="og:url" content="{{ .Permalink }}">
     <meta name="twitter:card" content="summary">
-    <link rel="alternate" type="application/rss+xml" title="James Fennell" href="/posts/index.xml">
+    <link rel="alternate" type="application/rss+xml" title="James Fennell" href="/journal/index.xml">
     {{- end }}
     <meta name="author" content="James Fennell">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -44,7 +44,7 @@
     {{- block "header" . }}
     <a id="site-name" href="/">James Fennell</a>
     <nav>
-        <a href="/posts/">Blog</a><span class="sep">&middot;</span><a href="/bookmarks/">Bookmarks</a>
+        <a href="/journal/">Journal</a><span class="sep">&middot;</span><a href="/bookmarks/">Bookmarks</a>
     </nav>
     {{- end }}
 </header>
