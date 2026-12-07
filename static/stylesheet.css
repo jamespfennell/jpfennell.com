@@ -209,6 +209,48 @@ pre code {
     font-size: 1em;
 }
 
+/* Rules use the same hairline as the header and footer, not the browser's
+   bevelled default. */
+
+hr {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 2rem 0;
+}
+
+/* Footnotes: a short rule, then smaller notes. */
+
+sup {
+    line-height: 0;
+}
+
+.footnote-ref {
+    text-decoration: none;
+    padding: 0 0.1em;
+}
+
+.footnotes {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+}
+
+.footnotes hr {
+    width: 6rem;
+    margin: 0 0 1rem;
+}
+
+.footnotes ol {
+    padding-left: 1.5em;
+}
+
+.footnotes li {
+    margin: 0 0 0.5rem;
+}
+
+.footnote-backref {
+    text-decoration: none;
+}
+
 /* Journal entry list */
 
 #journal-heading {
